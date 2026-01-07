@@ -1,0 +1,90 @@
+---
+title: "The Volatility Index (VIX)"
+author: "Ray Hagimoto"
+format: revealjs
+---
+
+## The VIX 
+
+```{python}
+#| echo: false
+#| fig-width: 10
+#| fig-height: 6
+
+import yfinance as yf
+import plotly.graph_objects as go
+from datetime import datetime
+
+# Get VIX data (max historical period)
+vix = yf.Ticker("^VIX")
+vix_data = vix.history(period="max")
+
+# Create interactive plot
+fig = go.Figure()
+
+fig.add_trace(go.Scatter(
+    x=vix_data.index,
+    y=vix_data['Close'],
+    mode='lines',
+    name='VIX',
+    line=dict(color='#dc3545', width=2),
+    hovertemplate='<b>VIX: %{y:.2f}</b><br>%{x|%b %d, %Y}<extra></extra>'
+))
+
+fig.update_layout(
+    title='VIX Historical Values',
+    xaxis_title='Date',
+    yaxis_title='VIX Value',
+    hovermode='x unified',
+    template='plotly_white',
+    height=500,
+    showlegend=False
+)
+
+fig.show()
+```
+
+## Roadmap
+
+<!-- Ignore this section -->
+
+## Introduction and motivation
+
+- Goal: "How do we measure future uncertainty in financial markets?"
+- We use the VIX. 
+  
+  
+## How is the VIX calculated? 
+- [(adapted from CBOE docs)](https://cdn.cboe.com/resources/indices/Cboe_Volatility_Index_Mathematics_Methodology.pdf) 
+
+$$
+\left(\frac{VIX}{100}\right)^2 = \frac{2}{T - t} \sum_i \frac{\Delta K}{K_i} e^{r (T - t)} Q(K_i)  - \frac{1}{T - t} \left[ \frac{F}{K_0} - 1 \right]
+$$ {#eq-vix-cboe}
+
+- The formula is messy because of practical limitations, but the theory behind it is nice
+
+## The version we'll explore...
+
+- This is idealized, theoretical, well-motivated!
+
+$$
+    E_t \left[\int_t^T \sigma^2_u \, d u \right] = 2 e^{r (T - t)} 
+    \bigg(
+        \int_0^F \frac{P(K, T)}{K^2} d K + \int_K^\infty \frac{C(K,T)}{K^2} d K 
+    \bigg)
+$$ {#eq-vix-theory}
+
+
+## No arbitrage example (Futures)
+
+## What we want to measure
+
+## Historical approaches
+
+## A surprising identity (Neuberger 1994)
+
+## The pricing problem
+
+## Carr-Madan
+
+## Modern VIX

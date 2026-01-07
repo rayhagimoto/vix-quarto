@@ -1,0 +1,23 @@
+project:
+  title: "vix-quarto"
+
+execute:
+  python: ".venv/Scripts/python.exe"
+
+format:
+  revealjs:
+    mathjax: 3
+    include-in-header:
+      - text: |
+          <script>
+          window.MathJax = {
+            loader: { load: ['[tex]/physics'] },
+            tex: { packages: { '[+]': ['physics'] } }
+          };
+          </script>
+      - text: |
+          <style>
+          .math.display {
+            font-size: 0.7em;
+          }
+          </style>
